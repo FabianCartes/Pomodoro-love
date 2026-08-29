@@ -38,35 +38,17 @@ export const BackgroundManager = ({ isDark }) => {
   return (
     <div className={`fixed inset-0 w-full h-full -z-50 pointer-events-none transition-colors duration-1000 overflow-hidden ${colors.bg}`}>
       
-      {/* Animated Mesh Gradient Orbs */}
-      <motion.div
-        animate={{
-          x: [0, 100, -50, 0],
-          y: [0, -100, 50, 0],
-          scale: [1, 1.2, 0.9, 1]
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className={`absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full filter blur-[100px] opacity-70 transition-colors duration-1000 ${blendMode} ${colors.orb1}`}
+      {/* GPU Accelerated Mesh Gradient Orbs */}
+      <div
+        className={`absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full filter blur-[100px] opacity-70 transition-colors duration-1000 animate-orb-1 ${blendMode} ${colors.orb1}`}
       />
       
-      <motion.div
-        animate={{
-          x: [0, -100, 50, 0],
-          y: [0, 100, -50, 0],
-          scale: [1, 0.9, 1.2, 1]
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className={`absolute bottom-[-10%] right-[-10%] w-[70vw] h-[70vw] rounded-full filter blur-[120px] opacity-70 transition-colors duration-1000 ${blendMode} ${colors.orb2}`}
+      <div
+        className={`absolute bottom-[-10%] right-[-10%] w-[70vw] h-[70vw] rounded-full filter blur-[120px] opacity-70 transition-colors duration-1000 animate-orb-2 ${blendMode} ${colors.orb2}`}
       />
       
-      <motion.div
-        animate={{
-          x: [0, 50, -100, 0],
-          y: [0, 50, 100, 0],
-          scale: [1, 1.3, 0.8, 1]
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-        className={`absolute top-[20%] left-[30%] w-[50vw] h-[50vw] rounded-full filter blur-[90px] opacity-60 transition-colors duration-1000 ${blendMode} ${colors.orb3}`}
+      <div
+        className={`absolute top-[20%] left-[30%] w-[50vw] h-[50vw] rounded-full filter blur-[90px] opacity-60 transition-colors duration-1000 animate-orb-3 ${blendMode} ${colors.orb3}`}
       />
       
       {/* Premium Dot Grid Pattern */}

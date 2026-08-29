@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { TimerProvider, useTimer } from './context/TimerContext';
 import { NavBar } from './components/ui/NavBar';
 import { TimerDisplay } from './components/timer/TimerDisplay';
@@ -6,23 +6,35 @@ import { Controls } from './components/timer/Controls';
 import { ConfigPanel } from './components/timer/ConfigPanel';
 import { ProgressiveScene } from './components/scene/ProgressiveScene';
 import { BackgroundManager } from './components/scene/BackgroundManager';
-import { CinematicBreak } from './components/scene/CinematicBreak';
 import { SplashScreen } from './components/ui/SplashScreen';
 import { CatThemeToggle } from './components/ui/CatThemeToggle';
-import { PawPrint } from 'lucide-react';
+import { MiniPlayer } from './components/ui/MiniPlayer';
+import { PawPrint, PictureInPicture2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+// Lazy load heavy Three.js / Universe 3D break scene
+const CinematicBreak = lazy(() =>
+  import('./components/scene/CinematicBreak').then((module) => ({
+    default: module.CinematicBreak,
+  }))
+);
 
 // Separate content component to use TimerContext
 const AppContent = ({ isDark, setIsDark }) => {
-  const { mode, isTransitioning, transitionMessage, animationsEnabled } = useTimer();
+  const { mode, isTransitioning, transitionMessage, animationsEnabled, toggleMiniMode, isMiniMode } = useTimer();
 
   return (
     <>
       {/* Background is now managed by BackgroundManager */}
       <BackgroundManager isDark={isDark} />
       
-      {/* Cinematic Full Screen Break Overlay */}
-      <CinematicBreak />
+      {/* Cinematic Full Screen Break Overlay (Lazy Loaded) */}
+      <Suspense fallback={null}>
+        <CinematicBreak />
+      </Suspense>
+
+      {/* Floating Mini Player / Native OS PiP Controller */}
+      <MiniPlayer isDark={isDark} onToggleTheme={setIsDark} />
 
       {/* Cinematic Transition Overlay */}
       <AnimatePresence>
@@ -54,9 +66,9 @@ const AppContent = ({ isDark, setIsDark }) => {
       >
         {/* Header row */}
         <header className="w-full grid grid-cols-[auto_1fr_auto] items-center px-4 md:px-8 py-2 md:py-3 shrink-0 gap-2 md:gap-4 z-20">
-          <div className={`flex items-center gap-2 px-4 py-2 rounded-2xl backdrop-blur-md shadow-lg ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'}`}>
+          <div className={`flex items-center gap-2 px-3 md:px-4 py-2 rounded-2xl backdrop-blur-md shadow-lg ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'}`}>
             <PawPrint size={28} className={isDark ? 'text-cat-purple' : 'text-cat-accent'} />
-            <h1 className="text-xl font-bold font-sans tracking-tight hidden lg:block whitespace-nowrap drop-shadow-md">
+            <h1 className="text-sm sm:text-base md:text-xl font-bold font-sans tracking-tight block whitespace-nowrap drop-shadow-md">
               Pomodoro Love
             </h1>
           </div>
@@ -65,8 +77,24 @@ const AppContent = ({ isDark, setIsDark }) => {
             <NavBar isDark={isDark} />
           </div>
           
-          <div className={`flex justify-end items-center px-2 py-1 rounded-2xl backdrop-blur-md shadow-lg ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'}`}>
-            <CatThemeToggle onToggle={setIsDark} />
+          <div className="flex items-center gap-2">
+            {/* Picture-in-Picture / Mini Mode Header Button */}
+            <button
+              onClick={toggleMiniMode}
+              title={isMiniMode ? "Cerrar Mini Modo" : "Modo Mini / Ventana Flotante (PiP)"}
+              aria-label="Alternar modo mini o ventana flotante"
+              className={`p-2.5 rounded-2xl backdrop-blur-md shadow-lg transition-all active:scale-95 flex items-center justify-center ${
+                isDark 
+                  ? 'bg-black/30 border border-white/10 text-white/80 hover:bg-white/10 hover:text-white' 
+                  : 'bg-white/40 border border-white/40 text-cat-dark hover:bg-white/60 hover:text-cat-accent'
+              }`}
+            >
+              <PictureInPicture2 size={20} aria-hidden="true" />
+            </button>
+
+            <div className={`flex justify-end items-center px-2 py-1 rounded-2xl backdrop-blur-md shadow-lg ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'}`}>
+              <CatThemeToggle onToggle={setIsDark} />
+            </div>
           </div>
         </header>
         
@@ -86,7 +114,7 @@ const AppContent = ({ isDark, setIsDark }) => {
               </div>
             </motion.div>
 
-            {/* Config Panel - only shows in study mode but handled internally, we just wrap it */}
+            {/* Config Panel - only shows in study or timer mode */}
             <div className="w-full">
               <ConfigPanel isDark={isDark} />
             </div>
@@ -119,12 +147,12 @@ function App() {
 
   return (
     <>
-      <SplashScreen onComplete={() => setShowSplash(false)} />
-      
-      {!showSplash && (
-        <TimerProvider>
-          <AppContent isDark={isDark} setIsDark={setIsDark} />
-        </TimerProvider>
+      <TimerProvider>
+        <AppContent isDark={isDark} setIsDark={setIsDark} />
+      </TimerProvider>
+
+      {showSplash && (
+        <SplashScreen onComplete={() => setShowSplash(false)} />
       )}
     </>
   );

@@ -55,7 +55,7 @@ export const CinematicBreak = () => {
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 2, duration: 2 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               className="mt-48 w-[400px] md:w-[600px] aspect-video drop-shadow-[0_0_50px_rgba(255,255,255,0.2)]"
             >
               <ChromaKeyVideo 

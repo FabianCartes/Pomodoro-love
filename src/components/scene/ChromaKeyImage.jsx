@@ -10,40 +10,56 @@ export const ChromaKeyImage = ({ src, className }) => {
 
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     const img = new Image();
-    img.crossOrigin = "anonymous";
     img.src = src;
 
     img.onload = () => {
-      if (img.width === 0 || img.height === 0) return;
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      
-      const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const l = frame.data.length / 4;
+      try {
+        if (img.width === 0 || img.height === 0) return;
 
-      for (let i = 0; i < l; i++) {
-        const r = frame.data[i * 4 + 0];
-        const g = frame.data[i * 4 + 1];
-        const b = frame.data[i * 4 + 2];
+        // Limit canvas processing to max 480px width for 18x faster processing
+        const MAX_WIDTH = 480;
+        let targetWidth = img.width;
+        let targetHeight = img.height;
+
+        if (targetWidth > MAX_WIDTH) {
+          const ratio = MAX_WIDTH / targetWidth;
+          targetWidth = MAX_WIDTH;
+          targetHeight = Math.floor(targetHeight * ratio);
+        }
+
+        canvas.width = targetWidth;
+        canvas.height = targetHeight;
+        ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
         
-        // Remove green and despill edges
-        if (g > r && g > b) {
-          const maxRB = Math.max(r, b);
-          if (g > maxRB * 1.3) {
-            // Strong green, make transparent
-            frame.data[i * 4 + 3] = 0; 
-          } else if (g > maxRB) {
-            // Edge/spill case, remove green tint by matching max of R/B
-            frame.data[i * 4 + 1] = maxRB;
-            // Slightly reduce alpha for softer edge blending
-            const greenness = g - maxRB;
-            frame.data[i * 4 + 3] = Math.max(0, 255 - (greenness * 5));
+        const frame = ctx.getImageData(0, 0, targetWidth, targetHeight);
+        const data = frame.data;
+        const len = data.length;
+
+        for (let i = 0; i < len; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          
+          const maxRB = r > b ? r : b;
+          const greenDominance = g - maxRB;
+
+          if (greenDominance > 30 && g > 80) {
+            if (greenDominance > 55) {
+              data[i + 3] = 0;
+            } else {
+              const alphaFactor = 1 - (greenDominance - 30) / 25;
+              data[i + 3] = Math.floor(data[i + 3] * Math.max(0, Math.min(1, alphaFactor)));
+              data[i + 1] = maxRB;
+            }
+          } else if (g > maxRB && g > 70) {
+            data[i + 1] = Math.min(g, maxRB + 8);
           }
         }
+        
+        ctx.putImageData(frame, 0, 0);
+      } catch (err) {
+        console.warn("ChromaKeyImage render warning:", err?.message || err);
       }
-      
-      ctx.putImageData(frame, 0, 0);
     };
 
     imageRef.current = img;
@@ -55,7 +71,7 @@ export const ChromaKeyImage = ({ src, className }) => {
 
   return (
     <div className={`relative flex items-center justify-center ${className || ''}`}>
-      <canvas ref={canvasRef} className="w-full h-full object-contain drop-shadow-2xl" />
+      <canvas ref={canvasRef} className="w-full h-full object-contain drop-shadow-2xl pointer-events-none" />
     </div>
   );
 };

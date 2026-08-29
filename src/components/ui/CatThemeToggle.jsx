@@ -16,27 +16,34 @@ export const CatThemeToggle = ({ onToggle }) => {
     <div className="cat-theme-wrapper">
       <div className="cat-theme-scaler">
         <div className="the-container">
-          
           <input 
             type="checkbox" 
-          id="toggle" 
-          checked={isDark}
-          onChange={(e) => setIsDark(e.target.checked)} 
-        />
-        <label htmlFor="toggle"></label>
+            id="toggle" 
+            checked={isDark}
+            onChange={(e) => setIsDark(e.target.checked)} 
+            aria-label="Cambiar entre tema claro y oscuro"
+          />
+          <label htmlFor="toggle" aria-label="Cambiar entre tema claro y oscuro"></label>
         
-        <div className="day-night-cont">
+          <div className="day-night-cont" aria-hidden="true">
             <span className="the-sun"></span>
             <div className="the-moon"><span className="moon-inside"></span></div>
-        </div>
-        
-        <div className="switch">
-          <div className="button">
-            <div className="b-inside"></div>
           </div>
-        </div>
         
-        <div className="c-window cursor-pointer" onClick={() => setIsDark(!isDark)}>
+          <div className="switch" aria-hidden="true">
+            <div className="button">
+              <div className="b-inside"></div>
+            </div>
+          </div>
+        
+          <div 
+            className="c-window cursor-pointer" 
+            onClick={() => setIsDark(!isDark)}
+            role="button"
+            tabIndex={0}
+            aria-label={`Tema actual: ${isDark ? 'oscuro' : 'claro'}. Presiona para cambiar.`}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { setIsDark(!isDark); } }}
+          >
           
           <span className="the-sun"></span>
           <span className="the-moon"></span>

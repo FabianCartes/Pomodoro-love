@@ -14,6 +14,7 @@ export const TimerProvider = ({ children }) => {
   
   // Study specific state
   const [studyConfig, setStudyConfig] = useState({ studyTime: 15 * 60, breakTime: 5 * 60 });
+  const [timerConfig, setTimerConfig] = useState({ duration: 5 * 60 });
   const [currentPhase, setCurrentPhase] = useState('study'); // 'study', 'break'
   const [currentCycle, setCurrentCycle] = useState(1);
   const [maxCycles, setMaxCycles] = useState('infinity'); // 2, 3, 4, 'infinity'
@@ -23,6 +24,7 @@ export const TimerProvider = ({ children }) => {
 
   // User preferences
   const [animationsEnabled, setAnimationsEnabled] = useState(true);
+  const [isMiniMode, setIsMiniMode] = useState(false);
 
   // Transition state
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -36,18 +38,23 @@ export const TimerProvider = ({ children }) => {
     setIsTransitioning(false);
   };
 
+  const isHandlingEndRef = useRef(false);
+
   useEffect(() => {
     if (isActive) {
       const tickRate = mode === 'stopwatch' ? 10 : 1000;
       
       intervalRef.current = setInterval(() => {
         if (mode === 'stopwatch') {
-          // Add 10ms
           setElapsedTime((prev) => prev + 10);
         } else {
           setTimeRemaining((prev) => {
             if (prev <= 1) {
-              handleTimerEnd();
+              clearInterval(intervalRef.current);
+              if (!isHandlingEndRef.current) {
+                isHandlingEndRef.current = true;
+                setTimeout(() => handleTimerEnd(), 0);
+              }
               return 0;
             }
             return prev - 1;
@@ -61,50 +68,48 @@ export const TimerProvider = ({ children }) => {
   }, [isActive, mode, currentPhase]);
 
   const handleTimerEnd = () => {
+    isHandlingEndRef.current = false;
+    if (transitionTimeoutRef.current) {
+      clearTimeout(transitionTimeoutRef.current);
+      transitionTimeoutRef.current = null;
+    }
+
     if (mode === 'timer') {
       setIsActive(false);
-      // Optional: play sound
     } else if (mode === 'study') {
       if (currentPhase === 'study') {
+        setIsActive(false); // Pause timer during transition
         setIsTransitioning(true);
         setTransitionMessage('¡Preparando Recreo Espacial! 🚀');
-        setIsActive(false); // Pause timer during transition
 
         transitionTimeoutRef.current = setTimeout(() => {
           setIsTransitioning(false);
           setCurrentPhase('break');
           setTimeRemaining(studyConfig.breakTime);
           setInitialTime(studyConfig.breakTime);
-          setIsActive(true); // Auto-resume
-        }, 4000);
+          setIsActive(true); // Auto-resume break
+        }, 3500);
       } else {
-        // Break ended
-        if (maxCycles !== 'infinity' && currentCycle >= parseInt(maxCycles)) {
-          setIsTransitioning(true);
-          setTransitionMessage('¡Misión Completada! 🌟');
-          setIsActive(false);
-          
-          transitionTimeoutRef.current = setTimeout(() => {
-            setIsTransitioning(false);
-            setCurrentPhase('study');
-            setTimeRemaining(studyConfig.studyTime);
-            setInitialTime(studyConfig.studyTime);
+        // Break ended -> Go back to study
+        const nextCycle = currentCycle + 1;
+        const reachedMax = maxCycles !== 'infinity' && currentCycle >= parseInt(maxCycles, 10);
+
+        setIsActive(false);
+        setIsTransitioning(true);
+        setTransitionMessage(reachedMax ? '¡Misión Completada! 🌟' : '¡De Vuelta a la Misión! 🛸');
+
+        transitionTimeoutRef.current = setTimeout(() => {
+          setIsTransitioning(false);
+          setCurrentPhase('study');
+          setTimeRemaining(studyConfig.studyTime);
+          setInitialTime(studyConfig.studyTime);
+          if (reachedMax) {
             setCurrentCycle(1);
-          }, 4000);
-        } else {
-          setIsTransitioning(true);
-          setTransitionMessage('¡De Vuelta a la Misión! 🛸');
-          setIsActive(false);
-          
-          transitionTimeoutRef.current = setTimeout(() => {
-            setIsTransitioning(false);
-            setCurrentPhase('study');
-            setTimeRemaining(studyConfig.studyTime);
-            setInitialTime(studyConfig.studyTime);
-            setCurrentCycle(prev => prev + 1);
-            setIsActive(true); // Auto-resume
-          }, 4000);
-        }
+          } else {
+            setCurrentCycle(nextCycle);
+            setIsActive(true); // Auto-resume study
+          }
+        }, 3500);
       }
     }
   };
@@ -117,7 +122,8 @@ export const TimerProvider = ({ children }) => {
     if (mode === 'stopwatch') {
       setElapsedTime(0);
     } else if (mode === 'timer') {
-      setTimeRemaining(initialTime);
+      setTimeRemaining(timerConfig.duration);
+      setInitialTime(timerConfig.duration);
     } else if (mode === 'study') {
       setCurrentPhase('study');
       setCurrentCycle(1);
@@ -133,8 +139,8 @@ export const TimerProvider = ({ children }) => {
     if (newMode === 'stopwatch') {
       setElapsedTime(0);
     } else if (newMode === 'timer') {
-      setTimeRemaining(5 * 60);
-      setInitialTime(5 * 60);
+      setTimeRemaining(timerConfig.duration);
+      setInitialTime(timerConfig.duration);
     } else if (newMode === 'study') {
       setCurrentPhase('study');
       setCurrentCycle(1);
@@ -144,8 +150,8 @@ export const TimerProvider = ({ children }) => {
   };
 
   const updateStudyConfig = (studyMinutes, breakMinutes) => {
-    const sTime = studyMinutes * 60;
-    const bTime = breakMinutes * 60;
+    const sTime = Math.max(1, studyMinutes) * 60;
+    const bTime = Math.max(1, breakMinutes) * 60;
     setStudyConfig({ studyTime: sTime, breakTime: bTime });
     if (mode === 'study' && !isActive) {
       if (currentPhase === 'study') {
@@ -157,6 +163,17 @@ export const TimerProvider = ({ children }) => {
       }
     }
   };
+
+  const updateTimerConfig = (minutes) => {
+    const totalSeconds = Math.max(1, Math.round(minutes * 60));
+    setTimerConfig({ duration: totalSeconds });
+    if (mode === 'timer' && !isActive) {
+      setTimeRemaining(totalSeconds);
+      setInitialTime(totalSeconds);
+    }
+  };
+
+  const toggleMiniMode = () => setIsMiniMode((prev) => !prev);
 
   // Percentage for progressive animations
   const progressPercentage = mode === 'stopwatch' 
@@ -180,11 +197,16 @@ export const TimerProvider = ({ children }) => {
         setMaxCycles,
         studyConfig,
         updateStudyConfig,
+        timerConfig,
+        updateTimerConfig,
         progressPercentage,
         isTransitioning,
         transitionMessage,
         animationsEnabled,
-        setAnimationsEnabled
+        setAnimationsEnabled,
+        isMiniMode,
+        setIsMiniMode,
+        toggleMiniMode
       }}
     >
       {children}
