@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "name": "Continuous staged leaf and petal growth",
+      "pass": true
+    },
+    {
+      "name": "Growth interpolates continuously between samples",
+      "pass": true
+    },
+    {
+      "name": "Pause holds exact growth",
+      "pass": true
+    },
+    {
+      "name": "Individual botanical joints move in idle",
+      "pass": true
+    },
+    {
+      "name": "Live reduced-motion freezes Rive and foliage",
+      "pass": true
+    },
+    {
+      "name": "Rest transition uses articulated vectors and completes",
+      "pass": true
+    },
+    {
+      "name": "Return transition completes",
+      "pass": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "target": 0,
+      "pose": 0,
+      "pixels": 133398,
+      "width": 742,
+      "height": 530
+    },
+    {
+      "target": 0.25,
+      "pose": 0.25,
+      "pixels": 173618,
+      "width": 742,
+      "height": 530
+    },
+    {
+      "target": 0.5,
+      "pose": 0.5,
+      "pixels": 194154,
+      "width": 742,
+      "height": 530
+    },
+    {
+      "target": 0.75,
+      "pose": 0.75,
+      "pixels": 205786,
+      "width": 742,
+      "height": 530
+    },
+    {
+      "target": 1,
+      "pose": 1,
+      "pixels": 209914,
+      "width": 742,
+      "height": 530
+    }
+  ],
+  "samples": [
+    "0.00149",
+    "0.00853",
+    "0.01441",
+    "0.02111",
+    "0.02851",
+    "0.03530",
+    "0.04185",
+    "0.04887",
+    "0.05534",
+    "0.06200",
+    "0.06943",
+    "0.07614"
+  ],
+  "errors": []
+}

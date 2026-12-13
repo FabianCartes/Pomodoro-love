@@ -1,0 +1,81 @@
+{
+  "idleMoves": true,
+  "motionOffStill": true,
+  "stages": [
+    {
+      "percent": 0,
+      "scenes": [
+        {
+          "status": "ready",
+          "progress": "0",
+          "motion": "reduced"
+        },
+        {
+          "status": "ready",
+          "progress": "0",
+          "motion": "reduced"
+        }
+      ]
+    },
+    {
+      "percent": 25,
+      "scenes": [
+        {
+          "status": "ready",
+          "progress": "0.25",
+          "motion": "reduced"
+        },
+        {
+          "status": "ready",
+          "progress": "0.25",
+          "motion": "reduced"
+        }
+      ]
+    },
+    {
+      "percent": 50,
+      "scenes": [
+        {
+          "status": "ready",
+          "progress": "0.5",
+          "motion": "reduced"
+        },
+        {
+          "status": "ready",
+          "progress": "0.5",
+          "motion": "reduced"
+        }
+      ]
+    },
+    {
+      "percent": 75,
+      "scenes": [
+        {
+          "status": "ready",
+          "progress": "0.75",
+          "motion": "reduced"
+        },
+        {
+          "status": "ready",
+          "progress": "0.75",
+          "motion": "reduced"
+        }
+      ]
+    },
+    {
+      "percent": 100,
+      "scenes": [
+        {
+          "status": "ready",
+          "progress": "1",
+          "motion": "reduced"
+        },
+        {
+          "status": "ready",
+          "progress": "1",
+          "motion": "reduced"
+        }
+      ]
+    }
+  ]
+}

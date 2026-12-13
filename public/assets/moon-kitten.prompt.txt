@@ -1,0 +1,9 @@
+Use case: stylized-concept
+Asset type: transparent hero illustration for a premium cute cat-themed Pomodoro web application.
+Primary request: a SINGLE adorable soft fluffy cream-white kitten with closed happy sleepy eyes, pink inner ears and tiny paws, comfortably curled sitting in a large pearlescent lavender crescent moon. The kitten holds a tiny peach star close to its chest. The crescent curves around the kitten. A few small golden three-dimensional stars hover close to the moon.
+Style/medium: premium whimsical 3D clay and plush editorial render, tactile velvety fur, rounded sculptural forms, sophisticated cute character design, soft ambient occlusion, polished believable depth.
+Composition/framing: square composition around 1024 pixels, entire kitten and crescent silhouette fully visible, generous transparent margins, subject centered, no cropping.
+Lighting/mood: dreamy cozy dusk, soft lilac and peach studio rim lighting, gentle volumetric soft lighting.
+Color palette: cream #fff9f2, lavender #aa8ad6, peach #f4b3a4, soft gold.
+Scene/backdrop: actual transparent background with clean alpha edges, no rectangular backdrop, no floor, no sky painted behind the subject.
+Constraints: one kitten only, no text, typography, UI, logos, watermark, or border.

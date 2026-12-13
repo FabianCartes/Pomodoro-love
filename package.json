@@ -7,16 +7,27 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/context/timerState.test.js src/components/scene/*.test.js src/animation/*.test.js",
+    "rive": "node scripts/rive.mjs",
+    "rive:check": "node scripts/rive.mjs check",
+    "rive:build": "node scripts/rive.mjs build",
+    "rive:export": "node scripts/rive.mjs export",
+    "rive:preview": "node scripts/rive.mjs preview",
+    "rive:serve": "node scripts/rive.mjs serve",
+    "rive:snapshot": "node scripts/rive.mjs snapshot",
+    "animation:check": "npm run rive:check && node scripts/animation-build-check.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@rive-app/react-webgl2": "^4.38.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.42.2",
+    "gsap": "^3.15.0",
     "lucide-react": "^1.24.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "tailwind-merge": "^3.6.0",
-    "three": "^0.185.1"
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.2",

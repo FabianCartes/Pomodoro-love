@@ -1,0 +1,42 @@
+/* Living woodland: the original controls, with a shared paper system. */
+.site-header{height:86px;border-bottom-color:color-mix(in srgb,var(--brown) 27%,transparent)}
+.site-header::before{inset:0 -18px -5px;opacity:.94}
+.focus-workspace{padding-top:30px}
+h1{font-size:clamp(54px,4.7vw,72px);line-height:1.03}
+.intro{padding-bottom:26px}
+.timer-column{width:423px;padding-bottom:8px}
+.timer-column::before{opacity:.76;inset:-12px -28px -5px -18px}
+.mode-nav{gap:0;padding:4px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:13px;background:color-mix(in srgb,var(--paper) 66%,transparent);min-height:48px}
+.mode-tab{font-family:var(--sans);font-size:12px;padding:10px 9px!important;border-radius:9px;z-index:0;color:var(--brown)}
+.mode-tab.is-selected{font-weight:600;color:var(--button-ink)}
+.mode-line{height:auto;inset:0;border-radius:9px;background:var(--accent);z-index:-1;box-shadow:0 2px 4px #46533813}
+.timer-content{padding-top:27px}
+.session-status{font-size:9px;letter-spacing:2px}
+.time-digits{font-size:clamp(112px,9.25vw,142px);letter-spacing:-5px}
+.timer-display{margin:0 0 22px}
+.time-description{font-size:20px}
+.time-description>span:first-child{font-size:13px}
+.start-button{border-radius:15px;min-width:214px;padding:16px 24px;box-shadow:inset 0 1px 0 #ffffff25,0 3px 0 color-mix(in srgb,var(--accent) 12%,transparent);transition:background .25s,box-shadow .25s,transform .25s}
+.start-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px #3e503b18}
+.control-circle{border-radius:14px;border-color:color-mix(in srgb,var(--line-strong) 65%,transparent);background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.timer-footnote{font-size:19px;margin-top:17px}
+.garden-stage{top:126px;right:-9%;width:67%;height:510px}
+.woodland-progress{margin:14px 0 0;padding:10px 0 7px;gap:21px;background:transparent;border-radius:0;min-height:77px}
+.woodland-progress-label{font-size:17px;background:color-mix(in srgb,var(--paper) 85%,transparent);padding:5px 0;min-width:150px}
+.woodland-progress-route{height:57px;position:relative}
+.woodland-progress-route>svg.woodland-route-marker{position:absolute;bottom:4px;width:39px;height:44px;transform:translateX(-50%);overflow:visible}
+.scene-percent{font-size:17px;background:color-mix(in srgb,var(--paper) 80%,transparent);border-radius:5px;padding:5px}
+.configuration-strip{margin-top:10px;padding:22px 28px 19px;border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--surface) 96%,transparent);border-color:color-mix(in srgb,var(--line) 54%,transparent);box-shadow:0 -5px 30px #6c65450a}
+.config-header h2{font-size:37px}
+.preset-button,.cycle-button{border-radius:9px;border-color:color-mix(in srgb,var(--line-strong) 60%,transparent);font-size:12px;transition:background .25s,transform .25s,border-color .25s}
+.preset-button:hover:not(:disabled),.cycle-button:hover{transform:translateY(-1px)}
+.preset-button.is-selected,.cycle-button.is-selected{box-shadow:inset 0 1px 0 #ffffff20}
+.session-strip{background:color-mix(in srgb,var(--surface) 96%,transparent);border-color:color-mix(in srgb,var(--line) 54%,transparent);padding-top:13px;padding-bottom:16px;border-radius:0 0 24px 24px}
+.site-footer{padding-top:20px;padding-bottom:23px}
+@media(max-width:1300px) and (min-width:801px){.timer-column{width:390px}.time-digits{font-size:132px}.garden-stage{top:148px;width:65%;height:450px}.config-header h2{font-size:32px}.configuration-strip{padding:20px}}
+@media(max-width:1100px) and (min-width:601px){h1{font-size:57px}.garden-stage{top:238px;right:-8%;width:64%;height:380px}.timer-column{width:355px}.time-digits{font-size:122px}.mode-tab{font-size:11px;padding-inline:6px!important}.start-button{min-width:182px;padding-inline:16px}.time-digits.time-digits--long{font-size:101px}}
+@media(max-width:800px) and (min-width:601px){.site-header{height:76px}h1{font-size:54px}.timer-column{width:330px}.garden-stage{top:280px;height:330px;width:62%}.start-button{min-width:168px}.control-circle{width:47px}.time-digits{font-size:118px}.timer-footnote{font-size:17px}.woodland-progress-label{min-width:110px;font-size:15px}.woodland-progress{gap:14px}}
+@media(max-width:600px){.site-header{height:70px}.site-header::before{opacity:.9}.focus-workspace{padding-top:28px}.intro{padding-bottom:25px}h1{font-size:44px;line-height:1.06}.timer-column{width:100%;padding:0 7px 8px}.mode-nav{min-height:44px}.mode-tab{font-size:10px;padding:9px 4px!important}.timer-content{padding-top:24px}.session-status{font-size:8px;letter-spacing:1.5px}.time-digits{font-size:126px}.time-digits.time-digits--long{font-size:99px}.time-digits--stopwatch{font-size:110px}.timer-footnote{font-size:17px}.start-button{min-width:174px;padding:13px 16px;border-radius:13px}.garden-stage{inset:auto;position:relative;width:calc(100% + 44px);height:335px;margin:0 -22px -2px}.woodland-progress{margin:1px 0 0;padding:6px 1px 0;gap:0;min-height:88px}.woodland-progress-label{font-size:17px;min-width:0}.scene-percent{font-size:17px}.woodland-progress-route{height:54px}.configuration-strip{margin-top:12px;padding:20px 14px 18px;border-radius:20px 20px 0 0}.config-header h2{font-size:34px}.preset-button,.cycle-button{font-size:11px}.session-strip{padding:14px 14px 18px;border-radius:0 0 20px 20px}.session-strip>p{font-size:17px;margin-top:16px}.site-footer{padding:19px 0 23px}.rest-content .time-digits{font-size:92px}}
+@media(max-width:359px){h1{font-size:39px}.mode-tab{font-size:9px}.start-button{min-width:146px;padding-inline:12px}.time-digits{font-size:114px}.time-digits.time-digits--long{font-size:89px}.timer-footnote{font-size:16px}.garden-stage{width:calc(100% + 30px);margin-inline:-15px;height:289px}.woodland-progress-label{font-size:15px}}
+@media(max-width:600px){.mode-tab{font-size:11.5px}.woodland-progress-route>svg.woodland-route-marker{width:32px;height:38px;bottom:3px}}
+@media(max-width:359px){.mode-tab{font-size:10.5px}}

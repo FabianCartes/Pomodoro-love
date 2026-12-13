@@ -1,0 +1,37 @@
+.cottage-garden{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;pointer-events:none;background:#c4d1af}
+.cottage-garden--embedded{background:transparent;overflow:visible}
+.forest-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 60%;user-select:none}
+.forest-diorama{position:absolute;height:100%;width:auto;aspect-ratio:7/5;bottom:0;left:50%;translate:-50% 0;isolation:isolate}
+.woodland-rive{position:absolute;inset:0;z-index:2}
+.woodland-rive canvas{display:block}
+.forest-poster{position:absolute;inset:0;display:grid;place-items:center}
+.forest-poster img{width:100%;height:100%;object-fit:contain}
+.forest-sunbeam{position:absolute;inset:-15% 10% 10% 0;z-index:1;opacity:.2;transform-origin:60% 0;background:linear-gradient(120deg,transparent 41%,#ffe4a02b 46%,transparent 52%,#ffe4a026 60%,transparent 66%);pointer-events:none}
+.forest-ambient,.forest-celebration{position:absolute;inset:0;z-index:3}
+.forest-butterfly{position:absolute;width:42px;left:20%;top:23%;transform-origin:center}
+.forest-butterfly--2{left:78%;top:14%;width:33px}
+.forest-butterfly svg{width:100%;height:auto;overflow:visible}
+.forest-butterfly-wing{transform-box:fill-box;transform-origin:right center}
+.forest-butterfly-wing--right{transform-origin:left center}
+.forest-firefly{position:absolute;width:5px;height:7px;border-radius:60%;background:#f4d88a;box-shadow:0 0 7px 2px #ffdb7766,0 0 18px #ffe1a840;opacity:.3}
+.forest-emergence{position:absolute;inset:0;z-index:3;pointer-events:none}
+.forest-emergence span{position:absolute;left:19%;top:43%;width:5px;height:27px;background:#fae0a1;border-radius:50%;rotate:15deg;box-shadow:0 0 18px #f8d77680}
+.forest-emergence span::after{content:'';position:absolute;inset:10px -8px;background:inherit;border-radius:50%}
+.forest-emergence span:nth-child(2){left:78%;top:32%;scale:.65;rotate:-20deg}
+.forest-emergence span:nth-child(3){left:60%;top:18%;scale:.4}
+.forest-celebration i{position:absolute;width:7px;height:13px;background:#efd797;border-radius:70% 10% 60% 10%;opacity:0}
+.forest-celebration i:nth-child(3n){background:#d69b7d}
+.cottage-garden--compact .forest-diorama{height:110%;bottom:-8%}
+.rest-garden .forest-diorama{height:min(650px,74vh);left:72%;bottom:7%}
+.cottage-garden--compact .forest-backdrop{object-position:80% 60%}
+.cottage-garden--compact .forest-butterfly{width:22px;left:25%;top:24%}
+.cottage-garden--compact .forest-firefly{width:3px;height:4px;box-shadow:0 0 5px #ffd56e99}
+.cottage-garden--still .forest-ambient,.cottage-garden--still .forest-celebration{display:none}
+.cottage-garden--still .forest-sunbeam{opacity:.15}
+.rive-scene-status{padding:7px 9px;background:var(--paper);border-radius:6px;max-width:280px;font-size:10px!important;line-height:1.4}
+[data-theme=dark] .forest-backdrop{filter:brightness(.45) saturate(.72)}
+[data-theme=dark] .woodland-rive{filter:brightness(.85) saturate(.8)}
+[data-theme=dark] .forest-sunbeam{display:none}
+[data-theme=dark] .forest-firefly{background:#f9df8c;box-shadow:0 0 8px 3px #ffdb7770,0 0 22px #ffe1a850}
+@media(max-width:600px){.cottage-garden--embedded::before{content:'';position:absolute;inset:0;background:url('/assets/woodland/living-backplate.webp') 78% 63%/cover no-repeat;mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 94%,transparent)}.cottage-garden--embedded{background:transparent;overflow:hidden}.forest-butterfly{width:27px}.forest-butterfly--2{width:23px}.forest-firefly:nth-last-child(-n+5){display:none}.rest-garden .forest-diorama{height:340px;left:50%;bottom:3%}}
+@media(prefers-reduced-motion:reduce){.forest-ambient,.forest-celebration{display:none!important}}

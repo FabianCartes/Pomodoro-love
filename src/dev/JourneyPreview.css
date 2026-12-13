@@ -1,0 +1,67 @@
+.garden-preview { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 25px 3.8vw 30px; }
+.garden-preview-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--brown); font-size: 13px; }
+.garden-preview-header button, .garden-preview-reset { border: 1px solid var(--line-strong); background: transparent; border-radius: 7px; padding: 10px 15px; font-size: 12px; }
+.garden-preview-intro { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin: 31px 0 28px; }
+.garden-preview-eyebrow { display: block; font-size: 9px; letter-spacing: .2em; font-weight: 600; color: var(--muted); line-height: 1.5; }
+.garden-preview-intro h1 { margin: 8px 0 0; font-family: var(--serif); font-size: clamp(43px, 5.3vw, 76px); line-height: .96; letter-spacing: -.035em; font-weight: 400; }
+.garden-preview-intro h1 em { font-weight: 400; }
+.garden-preview-intro > p { max-width: 390px; margin: 0 0 4px; color: var(--brown); font-family: var(--serif); font-size: 20px; line-height: 1.35; }
+.garden-preview-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 0 20px; }
+.garden-preview-play { padding: 13px 21px; border: 1px solid var(--accent); border-radius: 7px; background: var(--accent); color: var(--button-ink); font-size: 12px; min-width: 196px; font-weight: 600; }
+.garden-preview-reset { padding: 13px 15px; }
+.garden-preview-checkpoints { display: flex; gap: 5px; margin-left: 12px; }
+.garden-preview-checkpoints button { padding: 11px 13px; min-width: 46px; border: 1px solid var(--line); background: transparent; border-radius: 6px; font-size: 12px; }
+.garden-preview-checkpoints .is-selected { color: var(--button-ink); background: var(--accent); border-color: var(--accent); }
+.garden-preview-options { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-left: auto; }
+.garden-preview-options label { display: flex; align-items: center; gap: 6px; color: var(--brown); font-size: 11px; cursor: pointer; }
+.garden-preview-options input { width: 14px; height: 14px; accent-color: var(--accent); }
+.garden-preview-layout { display: grid; grid-template-columns: minmax(220px, 270px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.garden-preview-aside { padding-top: 12px; }
+.garden-preview-state h2 { margin: 10px 0 6px; font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 1.07; }
+.garden-preview-state p { font-size: 11px; color: var(--muted); margin: 12px 0 24px; }
+.garden-preview-mini { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 9px 35px 9px 9px; background: var(--surface); }
+.garden-preview-mini-stage { height: 170px; position: relative; overflow: hidden; }
+.garden-preview-mini-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 11px; font-size: 10px; color: var(--brown); }
+.garden-preview-mini-caption strong { font-weight: 500; white-space: nowrap; }
+.garden-preview-note { font-size: 11px; line-height: 1.65; color: var(--muted); margin: 19px 0 0; }
+.garden-preview-main { border: 1px solid var(--line-strong); border-radius: 10px 68px 10px 10px; overflow: hidden; background: var(--surface); }
+.garden-preview-stage { position: relative; width: 100%; height: clamp(350px, 38vw, 530px); overflow: hidden; }
+.garden-preview-caption { display: flex; align-items: center; gap: 17px; padding: 18px 20px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 17px; }
+.garden-preview-caption > span { white-space: nowrap; }
+.garden-preview-caption strong { white-space: nowrap; font-size: 15px; font-weight: 400; }
+.garden-preview-track { position: relative; flex: 1; height: 6px; min-width: 30px; border-radius: 5px; overflow: hidden; background: var(--track); }
+.garden-preview-track i { display: block; width: 100%; height: 100%; transform-origin: left; background: var(--accent); border-radius: inherit; }
+.garden-preview-footer { margin-top: 25px; padding-top: 17px; border-top: 1px solid var(--line); display: flex; gap: 15px; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.garden-preview-footer em { font-family: var(--serif); font-size: 19px; color: var(--brown); }
+
+@media (max-width: 1080px) {
+  .garden-preview-options { width: 100%; margin: 8px 0 0; }
+  .garden-preview-layout { grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 18px; }
+  .garden-preview-stage { height: 390px; }
+  .garden-preview-caption { gap: 10px; padding: 15px 13px; flex-wrap: wrap; }
+  .garden-preview-caption > span { flex-basis: 100%; }
+  .garden-preview-mini-stage { height: 155px; }
+}
+
+@media (max-width: 700px) {
+  .garden-preview { padding: 20px 18px 25px; }
+  .garden-preview-header { font-size: 11px; gap: 10px; }
+  .garden-preview-header button { font-size: 10px; padding: 9px 10px; }
+  .garden-preview-intro { display: block; margin-top: 26px; }
+  .garden-preview-intro > p { margin: 22px 0 0; max-width: 340px; font-size: 18px; }
+  .garden-preview-controls { gap: 8px; }
+  .garden-preview-play { flex: 1; min-width: 170px; padding-inline: 12px; }
+  .garden-preview-checkpoints { margin: 4px 0 0; width: 100%; }
+  .garden-preview-checkpoints button { flex: 1; padding: 11px 6px; min-width: 0; }
+  .garden-preview-options { gap: 15px; }
+  .garden-preview-layout { display: flex; flex-direction: column; gap: 22px; }
+  .garden-preview-main { width: 100%; order: 0; border-top-right-radius: 46px; }
+  .garden-preview-stage { height: 320px; }
+  .garden-preview-aside { order: 1; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+  .garden-preview-state h2 { font-size: 27px; }
+  .garden-preview-mini-stage { height: 135px; }
+  .garden-preview-mini-caption { font-size: 9px; padding: 10px 8px; }
+  .garden-preview-mini-caption span { max-width: 85px; }
+  .garden-preview-note { grid-column: 1 / -1; margin: 0; }
+  .garden-preview-footer { flex-direction: column; gap: 7px; }
+}

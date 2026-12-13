@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "name": "No overflow and shared log/character coordinates at 1536px",
+      "pass": true
+    },
+    {
+      "name": "No overflow and shared log/character coordinates at 390px",
+      "pass": true
+    },
+    {
+      "name": "No overflow and shared log/character coordinates at 768px",
+      "pass": true
+    },
+    {
+      "name": "Main scene renders smoothly in sampled environment",
+      "pass": true
+    },
+    {
+      "name": "Stopwatch keeps centiseconds and has no fictional progress",
+      "pass": true
+    },
+    {
+      "name": "Stopwatch reset",
+      "pass": true
+    },
+    {
+      "name": "Duration changes locked while running",
+      "pass": true
+    },
+    {
+      "name": "Countdown pause preserves the clock",
+      "pass": true
+    },
+    {
+      "name": "Main and mini share progress",
+      "pass": true
+    },
+    {
+      "name": "180:00 fits at 320px",
+      "pass": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1536,
+      "scroll": 1536,
+      "grounded": true,
+      "ratio": 1.4
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "grounded": true,
+      "ratio": 1.4
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "grounded": true,
+      "ratio": 1.4
+    }
+  ],
+  "fps": 45.620437956101,
+  "errors": [],
+  "failed": [],
+  "realCycleStartedAt": "2026-10-29T23:32:31.824Z"
+}

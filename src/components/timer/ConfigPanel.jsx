@@ -1,346 +1,110 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Infinity as InfinityIcon, Sprout } from 'lucide-react';
 import { useTimer } from '../../context/TimerContext';
-import { Settings, Clock, RotateCcw, PawPrint, Hourglass } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
-export const ConfigPanel = ({ isDark }) => {
-  const { 
-    mode, 
-    updateStudyConfig, 
-    setMaxCycles, 
-    maxCycles, 
-    studyConfig, 
-    timerConfig,
-    updateTimerConfig,
-    animationsEnabled, 
-    setAnimationsEnabled 
+function normalizeMinutes(raw, max, fallback) {
+  const number = Number(raw);
+  return raw !== '' && Number.isFinite(number)
+    ? Math.min(max, Math.max(1, Math.round(number)))
+    : fallback;
+}
+
+export function ConfigPanel() {
+  const {
+    mode, isActive, isTransitioning, studyConfig, timerConfig,
+    updateStudyConfig, updateTimerConfig, maxCycles, setMaxCycles,
+    animationsEnabled, setAnimationsEnabled,
   } = useTimer();
+  const [customStudyVisible, setCustomStudyVisible] = useState(false);
+  const [customTimerVisible, setCustomTimerVisible] = useState(false);
+  const [studyDraft, setStudyDraft] = useState(String(studyConfig.studyTime / 60));
+  const [breakDraft, setBreakDraft] = useState(String(studyConfig.breakTime / 60));
+  const [timerDraft, setTimerDraft] = useState(String(timerConfig.duration / 60));
+  const durationLocked = isActive || isTransitioning;
 
-  // Study mode custom state
-  const [isStudyCustom, setIsStudyCustom] = useState(false);
-  const [customStudy, setCustomStudy] = useState(String(Math.floor(studyConfig.studyTime / 60)));
-  const [customBreak, setCustomBreak] = useState(String(Math.floor(studyConfig.breakTime / 60)));
+  const commitStudyConfig = (studyMinutes, breakMinutes) => {
+    if (studyMinutes * 60 !== studyConfig.studyTime || breakMinutes * 60 !== studyConfig.breakTime) {
+      updateStudyConfig(studyMinutes, breakMinutes);
+    }
+  };
 
-  // Timer mode custom state
-  const [isTimerCustom, setIsTimerCustom] = useState(false);
-  const [customTimer, setCustomTimer] = useState(String(Math.floor((timerConfig?.duration || 300) / 60)));
+  const commitTimerConfig = (minutes) => {
+    if (minutes * 60 !== timerConfig.duration) updateTimerConfig(minutes);
+  };
 
-  if (mode === 'stopwatch') return null;
+  const changeStudy = (raw, isBreak = false) => {
+    const setDraft = isBreak ? setBreakDraft : setStudyDraft;
+    if (raw === '') { setDraft(''); return; }
+    const value = normalizeMinutes(raw, isBreak ? 60 : 180, isBreak ? studyConfig.breakTime / 60 : studyConfig.studyTime / 60);
+    setDraft(String(value));
+    commitStudyConfig(isBreak ? studyConfig.studyTime / 60 : value, isBreak ? value : studyConfig.breakTime / 60);
+  };
 
-  const textColor = isDark ? 'text-cat-cream' : 'text-cat-dark';
-  const mutedText = isDark ? 'text-white/60' : 'text-black/50';
-  const panelBg = isDark ? 'bg-black/40 border-white/10' : 'bg-white/30 border-white/40';
+  const changeTimer = (raw) => {
+    if (raw === '') { setTimerDraft(''); return; }
+    const value = normalizeMinutes(raw, 180, timerConfig.duration / 60);
+    setTimerDraft(String(value));
+    commitTimerConfig(value);
+  };
 
-  // --- STUDY MODE CONFIG ---
-  if (mode === 'study') {
-    const isPreset15 = studyConfig.studyTime === 15 * 60 && studyConfig.breakTime === 5 * 60;
-    const isPreset30 = studyConfig.studyTime === 30 * 60 && studyConfig.breakTime === 10 * 60;
-    const activeTab = isStudyCustom ? 'custom' : (isPreset30 ? '30m' : (isPreset15 ? '15m' : 'custom'));
-
-    const handleStudyChange = (val) => {
-      setCustomStudy(val);
-      const s = parseInt(val, 10);
-      const b = parseInt(customBreak, 10) || 5;
-      if (!isNaN(s) && s > 0) {
-        updateStudyConfig(s, b);
-      }
-    };
-
-    const handleBreakChange = (val) => {
-      setCustomBreak(val);
-      const s = parseInt(customStudy, 10) || 25;
-      const b = parseInt(val, 10);
-      if (!isNaN(b) && b > 0) {
-        updateStudyConfig(s, b);
-      }
-    };
-
-    return (
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className={`w-full max-w-lg mx-auto rounded-[3rem] px-5 py-4 backdrop-blur-xl shadow-2xl border ${panelBg} relative overflow-hidden group`}
-      >
-        {/* Decorative gradient orb */}
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-cat-pink opacity-20 blur-[50px] group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
-
-        <div className={`flex items-center justify-between mb-2 drop-shadow-sm ${textColor}`}>
-          <div className="flex items-center gap-2">
-            <div className={`p-1.5 rounded-xl ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
-              <Settings size={18} className={isDark ? 'text-cat-cream' : 'text-cat-accent'} />
-            </div>
-            <h2 className="text-lg font-extrabold tracking-tight">Plan de Estudio</h2>
-          </div>
-          
-          {/* Animation Toggle */}
-          <button 
-            onClick={() => setAnimationsEnabled(!animationsEnabled)}
-            aria-label={animationsEnabled ? "Desactivar animaciones espaciales" : "Activar animaciones espaciales"}
-            className={`p-2 rounded-xl transition-colors ${animationsEnabled ? (isDark ? 'bg-white/20 text-white' : 'bg-cat-accent/20 text-cat-accent') : (isDark ? 'bg-black/40 text-white/40' : 'bg-black/5 text-black/40')}`}
-            title={animationsEnabled ? "Desactivar animaciones espaciales" : "Activar animaciones espaciales"}
-          >
-            {animationsEnabled ? <PawPrint size={16} aria-hidden="true" /> : <div className="relative"><PawPrint size={16} className="opacity-50" aria-hidden="true" /><div className="absolute inset-0 flex items-center justify-center"><div className="w-full h-0.5 bg-current rotate-45" /></div></div>}
-          </button>
-        </div>
-        
-        <div className="space-y-2 relative z-10">
-          
-          {/* Animated Segmented Control for Presets */}
-          <div className="space-y-2">
-            <label className={`block text-xs font-bold uppercase tracking-wider ${mutedText} flex items-center gap-1`}>
-              <Clock size={12} aria-hidden="true" /> Bloques de Tiempo
-            </label>
-            <div className="relative">
-              {/* Presets Segmented Control */}
-              <motion.div 
-                role="group"
-                aria-label="Preajustes de tiempo"
-                className={`flex p-1 rounded-[1.25rem] backdrop-blur-sm shadow-md ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'} relative`}
-              >
-                {[
-                  { id: '15m', label: '15m / 5m', action: () => { setIsStudyCustom(false); updateStudyConfig(15, 5); } },
-                  { id: '30m', label: '30m / 10m', action: () => { setIsStudyCustom(false); updateStudyConfig(30, 10); } },
-                  { id: 'custom', label: 'Custom', action: () => setIsStudyCustom(true) }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={tab.action}
-                    aria-pressed={activeTab === tab.id}
-                    aria-label={`Seleccionar bloque ${tab.label}`}
-                    className={`relative flex-1 py-2 rounded-xl text-sm font-bold transition-all duration-300 z-10 ${
-                      activeTab === tab.id 
-                        ? (isDark ? 'text-gray-900' : 'text-cat-brown') 
-                        : (isDark ? 'text-white/80 hover:bg-white/10' : 'text-cat-dark/80 hover:bg-white/30')
-                    }`}
-                  >
-                    {activeTab === tab.id && (
-                      <motion.div
-                        layoutId="activeStudyTabIndicator"
-                        className={`absolute inset-0 rounded-xl shadow-md -z-10 ${isDark ? 'bg-white/90 border border-white' : 'bg-white/90 border border-white/60'}`}
-                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                      />
-                    )}
-                    {tab.label}
-                  </button>
-                ))}
-              </motion.div>
-
-              {/* Custom Input Fields (Live instant updates without confirm button) */}
-              <AnimatePresence>
-                {isStudyCustom && (
-                  <motion.div 
-                    initial={{ opacity: 0, height: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, height: 'auto', scale: 1 }}
-                    exit={{ opacity: 0, height: 0, scale: 0.95 }}
-                    className="grid grid-cols-2 gap-3 mt-2 overflow-hidden"
-                  >
-                    <div>
-                      <label htmlFor="custom-study-input" className={`block text-[10px] font-bold mb-1 uppercase tracking-wider ${mutedText}`}>
-                        Estudio (min)
-                      </label>
-                      <input 
-                        id="custom-study-input"
-                        type="number" 
-                        min="1"
-                        max="180"
-                        aria-label="Minutos de estudio personalizados"
-                        value={customStudy}
-                        onChange={(e) => handleStudyChange(e.target.value)}
-                        placeholder="25"
-                        className={`w-full rounded-xl px-3 py-2 text-sm font-bold outline-none border-2 transition-all ${isDark ? 'bg-black/40 border-white/10 text-white focus:border-cat-accent' : 'bg-white/70 border-white text-cat-dark focus:border-cat-accent'}`}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="custom-break-input" className={`block text-[10px] font-bold mb-1 uppercase tracking-wider ${mutedText}`}>
-                        Recreo (min)
-                      </label>
-                      <input 
-                        id="custom-break-input"
-                        type="number" 
-                        min="1"
-                        max="60"
-                        aria-label="Minutos de recreo personalizados"
-                        value={customBreak}
-                        onChange={(e) => handleBreakChange(e.target.value)}
-                        placeholder="5"
-                        className={`w-full rounded-xl px-3 py-2 text-sm font-bold outline-none border-2 transition-all ${isDark ? 'bg-black/40 border-white/10 text-white focus:border-cat-accent' : 'bg-white/70 border-white text-cat-dark focus:border-cat-accent'}`}
-                      />
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Cycle Config */}
-          <div className="space-y-2 pt-2">
-            <label className={`block text-xs font-bold uppercase tracking-wider ${mutedText} flex items-center gap-1`}>
-              <RotateCcw size={12} aria-hidden="true" /> Ciclos de repetición
-            </label>
-            <div 
-              role="group"
-              aria-label="Seleccionar ciclos de repetición"
-              className={`flex p-1 rounded-[1.25rem] backdrop-blur-sm shadow-md mt-3 ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'} relative`}
-            >
-              {['2', '3', '4', 'infinity'].map(val => {
-                const isSelected = maxCycles === val;
-                const displayVal = val === 'infinity' ? '∞' : val;
-                const accessibleLabel = val === 'infinity' ? 'Ciclos infinitos' : `${val} ciclos`;
-                return (
-                  <button
-                    key={val}
-                    onClick={() => setMaxCycles(val)}
-                    aria-pressed={isSelected}
-                    aria-label={accessibleLabel}
-                    className={`relative flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-base font-bold transition-all duration-300 z-10 group ${
-                      isSelected 
-                        ? (isDark ? 'text-gray-900' : 'text-cat-brown') 
-                        : (isDark ? 'text-white/80 hover:bg-white/10' : 'text-cat-dark/80 hover:bg-white/30')
-                    }`}
-                  >
-                    {isSelected && (
-                      <motion.div
-                        layoutId="activeCycleIndicator"
-                        className={`absolute inset-0 rounded-xl shadow-md -z-10 ${isDark ? 'bg-white/90 border border-white' : 'bg-white/90 border border-white/60'}`}
-                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                      />
-                    )}
-                    <PawPrint 
-                      size={18} 
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                      className={`transition-transform duration-300 ${isSelected ? 'scale-110' : 'opacity-70 group-hover:scale-110'}`} 
-                    />
-                    <span>
-                      {displayVal}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          
-        </div>
-      </motion.div>
-    );
+  if (mode === 'stopwatch') {
+    return <div className="config-panel config-panel--stopwatch"><InfinityIcon size={26} strokeWidth={1.3} /><div><span className="config-heading">A TU PROPIO RITMO</span><p className="config-note">Sin límites ni cuenta regresiva. Solo tú y lo que quieres hacer.</p></div></div>;
   }
 
-  // --- TIMER MODE CONFIG ---
-  if (mode === 'timer') {
-    const currentMins = Math.floor((timerConfig?.duration || 300) / 60);
-    const presets = [
-      { id: '1m', label: '1m', mins: 1 },
-      { id: '5m', label: '5m', mins: 5 },
-      { id: '10m', label: '10m', mins: 10 },
-      { id: '15m', label: '15m', mins: 15 },
-      { id: '25m', label: '25m', mins: 25 },
-      { id: 'custom', label: 'Custom' }
-    ];
+  const studyPreset = customStudyVisible ? 'custom'
+    : studyConfig.studyTime === 900 && studyConfig.breakTime === 300 ? '15'
+      : studyConfig.studyTime === 1800 && studyConfig.breakTime === 600 ? '30' : 'custom';
+  const timerPreset = customTimerVisible ? 'custom' : String(timerConfig.duration / 60);
 
-    const isCurrentInPresets = presets.some(p => p.mins === currentMins);
-    const activeTab = isTimerCustom ? 'custom' : (isCurrentInPresets ? `${currentMins}m` : 'custom');
-
-    const handleTimerChange = (val) => {
-      setCustomTimer(val);
-      const m = parseInt(val, 10);
-      if (!isNaN(m) && m > 0) {
-        updateTimerConfig(m);
-      }
-    };
-
-    return (
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className={`w-full max-w-lg mx-auto rounded-[3rem] px-5 py-4 backdrop-blur-xl shadow-2xl border ${panelBg} relative overflow-hidden group`}
-      >
-        {/* Decorative gradient orb */}
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-cat-peach opacity-20 blur-[50px] group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
-
-        <div className={`flex items-center justify-between mb-3 drop-shadow-sm ${textColor}`}>
-          <div className="flex items-center gap-2">
-            <div className={`p-1.5 rounded-xl ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
-              <Hourglass size={18} className={isDark ? 'text-cat-cream' : 'text-cat-accent'} />
-            </div>
-            <h2 className="text-lg font-extrabold tracking-tight">Duración del Temporizador</h2>
-          </div>
-        </div>
-
-        <div className="space-y-3 relative z-10">
-          <div 
-            role="group"
-            aria-label="Seleccionar tiempo del temporizador"
-            className={`flex p-1 rounded-[1.25rem] backdrop-blur-sm shadow-md ${isDark ? 'bg-black/30 border border-white/10' : 'bg-white/40 border border-white/40'} relative`}
-          >
-            {presets.map((preset) => {
-              const isActive = activeTab === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  onClick={() => {
-                    if (preset.id === 'custom') {
-                      setIsTimerCustom(true);
-                    } else {
-                      setIsTimerCustom(false);
-                      setCustomTimer(String(preset.mins));
-                      updateTimerConfig(preset.mins);
-                    }
-                  }}
-                  aria-pressed={isActive}
-                  aria-label={`Fijar temporizador a ${preset.label}`}
-                  className={`relative flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 z-10 ${
-                    isActive 
-                      ? (isDark ? 'text-gray-900' : 'text-cat-brown') 
-                      : (isDark ? 'text-white/80 hover:bg-white/10' : 'text-cat-dark/80 hover:bg-white/30')
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeTimerTabIndicator"
-                      className={`absolute inset-0 rounded-xl shadow-md -z-10 ${isDark ? 'bg-white/90 border border-white' : 'bg-white/90 border border-white/60'}`}
-                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    />
-                  )}
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Custom Timer Input (Live instant updates without confirm button) */}
-          <AnimatePresence>
-            {isTimerCustom && (
-              <motion.div 
-                initial={{ opacity: 0, height: 0, scale: 0.95 }}
-                animate={{ opacity: 1, height: 'auto', scale: 1 }}
-                exit={{ opacity: 0, height: 0, scale: 0.95 }}
-                className="mt-2 overflow-hidden"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex-1">
-                    <label htmlFor="custom-timer-input" className={`block text-[10px] font-bold mb-1 uppercase tracking-wider ${mutedText}`}>
-                      Tiempo Personalizado (minutos)
-                    </label>
-                    <input 
-                      id="custom-timer-input"
-                      type="number" 
-                      min="1"
-                      max="180"
-                      aria-label="Minutos personalizados para el temporizador"
-                      value={customTimer}
-                      onChange={(e) => handleTimerChange(e.target.value)}
-                      placeholder="10"
-                      className={`w-full rounded-xl px-3 py-2 text-sm font-bold outline-none border-2 transition-all ${isDark ? 'bg-black/40 border-white/10 text-white focus:border-cat-accent' : 'bg-white/70 border-white text-cat-dark focus:border-cat-accent'}`}
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-    );
-  }
-
-  return null;
-};
+  return <div className="config-panel">
+    <header className="config-header"><h2>A tu ritmo</h2></header>
+    {mode === 'study' ? <>
+      <div className="duration-config">
+      <h3 className="config-heading">ENFOQUE / DESCANSO <span className="config-caption">· min</span></h3>
+      <div className="preset-group" role="group" aria-label="Bloques de estudio y descanso">
+        {[{ id: '15', label: '15 / 5', study: 15, rest: 5 }, { id: '30', label: '30 / 10', study: 30, rest: 10 }, { id: 'custom', label: 'A tu medida' }].map((preset) => <button key={preset.id} type="button" className={`preset-button ${studyPreset === preset.id ? 'is-selected' : ''}`} disabled={durationLocked} aria-pressed={studyPreset === preset.id} aria-label={preset.id === 'custom' ? 'Personalizar tiempos de estudio y descanso' : `${preset.study} minutos de estudio y ${preset.rest} de descanso`} onClick={() => {
+          setCustomStudyVisible(preset.id === 'custom');
+          if (preset.id === 'custom') {
+            setStudyDraft(String(studyConfig.studyTime / 60));
+            setBreakDraft(String(studyConfig.breakTime / 60));
+          } else {
+            updateStudyConfig(preset.study, preset.rest);
+            setStudyDraft(String(preset.study));
+            setBreakDraft(String(preset.rest));
+          }
+        }}>{preset.label}{preset.id !== 'custom' && <span className="preset-unit">min</span>}</button>)}
+      </div>
+      {studyPreset === 'custom' && <div className="custom-fields">
+        <label htmlFor="custom-study-input">Enfoque (min)<input id="custom-study-input" type="number" inputMode="numeric" min="1" max="180" step="1" disabled={durationLocked} aria-label="Minutos de estudio personalizados" value={studyDraft} onChange={(event) => changeStudy(event.target.value)} onBlur={() => {
+          const value = normalizeMinutes(studyDraft, 180, studyConfig.studyTime / 60);
+          setStudyDraft(String(value));
+          commitStudyConfig(value, studyConfig.breakTime / 60);
+        }} /></label>
+        <label htmlFor="custom-break-input">Descanso (min)<input id="custom-break-input" type="number" inputMode="numeric" min="1" max="60" step="1" disabled={durationLocked} aria-label="Minutos de descanso personalizados" value={breakDraft} onChange={(event) => changeStudy(event.target.value, true)} onBlur={() => {
+          const value = normalizeMinutes(breakDraft, 60, studyConfig.breakTime / 60);
+          setBreakDraft(String(value));
+          commitStudyConfig(studyConfig.studyTime / 60, value);
+        }} /></label>
+      </div>}
+      </div>
+      <div className="cycles-config"><h3 className="config-heading">CICLOS</h3><div className="cycle-buttons" role="group" aria-label="Ciclos de repetición">{['2', '3', '4', 'infinity'].map((value) => <button type="button" key={value} className={`cycle-button ${maxCycles === value ? 'is-selected' : ''}`} onClick={() => setMaxCycles(value)} aria-pressed={maxCycles === value} aria-label={value === 'infinity' ? 'Ciclos infinitos' : `${value} ciclos`}>{value === 'infinity' ? <InfinityIcon size={16} /> : value}</button>)}</div></div>
+      <div className="scene-option"><span className="config-caption"><Sprout size={16} strokeWidth={1.6} /> Bosque animado</span><button type="button" role="switch" aria-checked={animationsEnabled} aria-label="Bosque animado" className={`scene-switch ${animationsEnabled ? 'is-selected' : ''}`} onClick={() => setAnimationsEnabled(!animationsEnabled)}><span /></button></div>
+    </> : <>
+      <div className="duration-config duration-config--timer">
+      <h3 className="config-heading">DURACIÓN EN MINUTOS</h3>
+      <div className="preset-group preset-group--timer" role="group" aria-label="Duración del temporizador">{[1, 5, 10, 15, 25, 'custom'].map((value) => <button type="button" key={value} disabled={durationLocked} className={`preset-button ${timerPreset === String(value) ? 'is-selected' : ''}`} aria-pressed={timerPreset === String(value)} aria-label={value === 'custom' ? 'Personalizar duración del temporizador' : `Temporizador de ${value} ${value === 1 ? 'minuto' : 'minutos'}`} onClick={() => {
+        setCustomTimerVisible(value === 'custom');
+        if (value === 'custom') setTimerDraft(String(timerConfig.duration / 60));
+        else { updateTimerConfig(value); setTimerDraft(String(value)); }
+      }}>{value === 'custom' ? 'Otro' : <>{value}<span className="preset-unit">m</span></>}</button>)}</div>
+      {(timerPreset === 'custom' || ![1, 5, 10, 15, 25].includes(timerConfig.duration / 60)) && <div className="custom-fields custom-fields--single"><label htmlFor="custom-timer-input">Tu tiempo (min)<input id="custom-timer-input" type="number" inputMode="numeric" min="1" max="180" step="1" disabled={durationLocked} aria-label="Minutos personalizados para el temporizador" value={timerDraft} onChange={(event) => changeTimer(event.target.value)} onBlur={() => {
+        const value = normalizeMinutes(timerDraft, 180, timerConfig.duration / 60);
+        setTimerDraft(String(value));
+        commitTimerConfig(value);
+      }} /></label></div>}
+      <p className="config-note">Un intervalo a tu medida para una sola cosa.</p>
+      </div>
+    </>}
+    {durationLocked && <p className="config-lock-note" role="status">Pausa el reloj para ajustar los tiempos.</p>}
+  </div>;
+}

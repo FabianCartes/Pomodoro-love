@@ -1,0 +1,91 @@
+/* Study progress is a journey through the whole scene, driven by the timer. */
+.dream-journey { --journey-world-scale: .82; }
+.journey-world { position: absolute; inset: 0 0 18%; z-index: 3; pointer-events: none; }
+.journey-sky-reveal { position: absolute; inset: 0; background: radial-gradient(ellipse at 83% 30%,#fff0bb90,transparent 35%),radial-gradient(ellipse at 42% 65%,#adc3fa70,transparent 60%); transition: opacity 1s linear; }
+.journey-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.journey-route-shadow { fill: none; stroke: #ffffff38; stroke-width: 12px; }
+.journey-route-guide { fill: none; stroke: #bca3d2; stroke-width: 2px; stroke-dasharray: 3 9; opacity: .48; }
+.journey-route-completed { fill: none; stroke-width: .8; stroke-linecap: round; filter: drop-shadow(0 0 6px #e2b4f0); transition: stroke-dashoffset 1s linear; }
+.journey-trail { position: absolute; inset: 0; }
+.journey-trail-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff2c9; transform: translate(-50%,-50%); box-shadow: 0 0 10px #ffd6a2; transition: opacity .8s; }
+.journey-stop { position: absolute; transform: translate(-50%,-50%); width: 39px; height: 39px; display: flex; align-items: center; flex-direction: column; z-index: 4; color: #baa8cd; }
+.journey-stop-ring { position: relative; width: 39px; height: 39px; padding: 8px; border-radius: 50%; background: #fff7ffbf; box-shadow: 0 3px 14px #8460ad10; border: 1px solid #c5afda50; }
+.journey-stop-ring::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; padding: 2px; background: conic-gradient(#e6bd74 var(--stop-fill),#c4acdf35 0); mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); mask-composite: exclude; }
+.journey-stop svg { width: 100%; height: 100%; display: block; }
+.journey-stop > span { font-size: 7px; font-weight: 600; margin-top: 5px; letter-spacing: .3px; color: #aa92bc; }
+.journey-stop.is-next { color: #cdb1c9; }
+.journey-stop.is-reached { color: #e2b15c; }
+.journey-stop.is-reached .journey-stop-ring { background: #fff4d2; border-color: #f6d18c; box-shadow: 0 0 23px #f4cb8d88,inset 0 0 10px #fffbe6; }
+.dream-motion .journey-stop.is-reached svg { animation: journey-star-arrival 1s both; }
+.journey-stop.is-reached > span { color: #c69d64; font-size: 10px; }
+.journey-stop-burst { position: absolute; inset: 0; pointer-events: none; }
+.journey-stop-burst i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; border-radius: 1px; background: #f0c56d; --burst-angle: 0deg; }
+.journey-stop-burst i:nth-child(2) { --burst-angle: 60deg; }
+.journey-stop-burst i:nth-child(3) { --burst-angle: 120deg; }
+.journey-stop-burst i:nth-child(4) { --burst-angle: 180deg; }
+.journey-stop-burst i:nth-child(5) { --burst-angle: 240deg; }
+.journey-stop-burst i:nth-child(6) { --burst-angle: 300deg; }
+.dream-motion .journey-stop-burst i { animation: journey-star-burst 1.3s both; }
+.journey-start-label { position: absolute; transform: translate(-50%,18px); color: #a68bbd; font-size: 6px; font-weight: 600; letter-spacing: 1px; }
+.journey-destination { position: absolute; left: 82%; top: 35%; width: 89px; height: 89px; transform: translate(-50%,-50%); border: 1px solid #dac4e3; border-radius: 50%; display: grid; place-items: center; color: #d2b3dd; background: radial-gradient(circle,#fff8d250,#e1c2f122,transparent 70%); box-shadow: 0 0 calc(12px + var(--arrival) * 50px) #f4d0a270; transition: box-shadow 1s; }
+.journey-destination > span { position: absolute; inset: -13px; border-radius: 50%; border: 1px dashed #c1a7d770; }
+.journey-destination > span:nth-child(2) { inset: -27px; border-style: solid; opacity: .3; }
+.journey-destination > svg { width: 49px; height: 49px; opacity: calc(.3 + var(--arrival) * .7); color: #d9a9da; }
+.journey-collection { position: absolute; left: 7%; top: 50%; padding: 11px 12px; border: 1px solid #ffffff90; border-radius: 13px; background: #fffcff65; backdrop-filter: blur(10px); }
+.journey-collection > span { display: block; font-size: 5px; font-weight: 600; letter-spacing: 1px; color: #a187b4; }
+.journey-collection > div { display: flex; align-items: center; gap: 5px; margin-top: 8px; }
+.journey-collection > div > span { display: block; color: #d9cbe4; width: 13px; height: 13px; transition: color .6s,transform .6s; }
+.journey-collection > div > span.is-collected { color: #e3b264; transform: scale(1.15); filter: drop-shadow(0 0 5px #f4cc7c); }
+.journey-collection svg { display: block; width: 100%; height: 100%; }
+.journey-collection b { font-size: 8px; font-weight: 500; color: #af8abf; margin-left: 3px; }
+.journey-reward { position: absolute; right: calc(18% + var(--reward-index) * 11%); top: calc(12% + (var(--reward-index) * 5%)); width: 14px; height: 14px; color: #efcb88; opacity: 0; transform: translateY(15px) scale(.3); transition: opacity 1.2s,transform 1.2s; filter: drop-shadow(0 0 10px #f9e1b5); }
+.journey-reward svg { width: 100%; height: 100%; }
+.journey-reward.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.dream-motion .journey-reward.is-visible { animation: journey-reward-float 6s ease-in-out infinite; animation-delay: calc(var(--reward-index) * -1s); }
+.journey-finish-sparkle { position: absolute; top: 20%; right: 12%; color: #f7ce77; font-size: 31px; }
+.dream-journey .dream-kitten-position { left: calc(var(--journey-x) * 1%); top: calc(var(--journey-y) * .82%); width: calc(32% + var(--dream-progress) * 4%); max-width: 270px; transform: translate(-50%,-50%) rotate(var(--journey-angle)); transition: left 1s linear,top 1s linear,transform 1s ease,width 1s linear; z-index: 7; }
+.dream-journey .dream-kitten-parallax { transform: none; }
+.dream-journey .dream-kitten-image { filter: drop-shadow(0 12px 15px #8863b235); }
+.dream-journey .dream-moon-glow { opacity: calc(.25 + var(--dream-progress) * .75); }
+.dream-journey .dream-cloud-left { bottom: -6%; width: 50%; z-index: 2; opacity: .9; }
+.dream-journey .dream-cloud-right { bottom: -5%; width: 43%; z-index: 2; opacity: .9; }
+.dream-journey .dream-cloud-back { top: 46%; right: -7%; opacity: .45; }
+.dream-journey .dream-orbit,.dream-journey .dream-orbit-dashes,.dream-journey .dream-planet,.dream-journey .dream-paws,.dream-journey .dream-progress-constellation,.dream-journey .dream-floating-charms { display: none; }
+.dream-journey .dream-aurora-one { opacity: calc(.25 + var(--dream-progress) * .5); }
+.journey-stardust { position: absolute; left: -4%; bottom: 25%; width: 50px; height: 50px; color: #f9dba0; }
+.journey-stardust > span { position: absolute; font-size: 16px; text-shadow: 0 0 8px #f6d48a; }
+.journey-stardust > span:nth-child(2) { left: -10px; top: 17px; font-size: 11px; animation-delay: -.7s; }
+.journey-stardust > span:nth-child(3) { left: 10px; top: 24px; font-size: 8px; animation-delay: -1.4s; }
+.dream-motion .journey-stardust > span { animation: journey-exhaust 2.1s linear infinite; }
+.dream-journey.dream-compact .dream-kitten-position { width: 36%; max-width: 118px; left: calc(var(--journey-x) * 1%); top: calc(var(--journey-y) * .9%); }
+.dream-journey.dream-compact .journey-world { bottom: 10%; }
+.journey-world--compact .journey-stop { width: 19px; height: 19px; }
+.journey-world--compact .journey-stop-ring { width: 19px; height: 19px; padding: 4px; }
+.journey-world--compact .journey-stop > span,.journey-world--compact .journey-start-label { display: none; }
+.journey-world--compact .journey-destination { width: 35px; height: 35px; }
+.journey-world--compact .journey-destination > svg { width: 23px; height: 23px; }
+.journey-world--compact .journey-destination > span { inset: -6px; }
+.journey-world--compact .journey-destination > span:nth-child(2) { display: none; }
+.journey-world--compact .journey-route-guide { stroke-width: 1px; stroke-dasharray: 2 4; }
+.journey-world--compact .journey-route-completed { stroke-width: .7; }
+.journey-world--compact .journey-route-shadow { stroke-width: 5px; }
+.journey-world--compact .journey-trail-dot { width: 3px; height: 3px; }
+.journey-world--compact .journey-reward { width: 8px; height: 8px; }
+:root[data-theme='dark'] .journey-sky-reveal { background: radial-gradient(ellipse at 83% 30%,#efbd6740,transparent 38%),radial-gradient(ellipse at 42% 65%,#4259a650,transparent 60%); }
+:root[data-theme='dark'] .journey-route-guide { stroke: #a785c0; opacity: .5; }
+:root[data-theme='dark'] .journey-route-shadow { stroke: #8763b325; }
+:root[data-theme='dark'] .journey-stop-ring { background: #3c2c50; border-color: #a17bc350; }
+:root[data-theme='dark'] .journey-stop.is-reached .journey-stop-ring { background: #735542; border-color: #edc482; }
+:root[data-theme='dark'] .journey-stop > span { color: #ceb5e2; }
+:root[data-theme='dark'] .journey-collection { background: #33213f99; border-color: #cba1e333; }
+:root[data-theme='dark'] .journey-collection > span,:root[data-theme='dark'] .journey-collection b { color: #d3b2e6; }
+:root[data-theme='dark'] .journey-collection > div > span { color: #765b90; }
+:root[data-theme='dark'] .journey-collection > div > span.is-collected { color: #f0c671; }
+:root[data-theme='dark'] .journey-destination { color: #e9c6ff; border-color: #b685d066; }
+:root[data-theme='dark'] .journey-destination > svg { color: #e7b8df; }
+@keyframes journey-star-arrival { 0% { transform: scale(.5) rotate(-50deg); } 55% { transform: scale(1.4) rotate(12deg); } 100% { transform: scale(1) rotate(0deg); } }
+@keyframes journey-star-burst { from { opacity: 1; transform: rotate(var(--burst-angle)) translateY(6px); } to { opacity: 0; transform: rotate(var(--burst-angle)) translateY(-43px) scale(.2); } }
+@keyframes journey-exhaust { from { opacity: .9; transform: translate(0,0) scale(1); } to { opacity: 0; transform: translate(-27px,24px) scale(.2); } }
+@keyframes journey-reward-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (max-width: 720px) { .journey-collection { left: 7%; top: 47%; padding: 9px; } .journey-collection > span { font-size: 4px; } .journey-collection > div { gap: 4px; } .journey-collection > div > span { width: 10px; height: 10px; } .journey-stop,.journey-stop-ring { width: 32px; height: 32px; } .journey-stop-ring { padding: 7px; } .journey-destination { width: 65px; height: 65px; } .journey-destination > svg { width: 38px; height: 38px; } .dream-journey .dream-kitten-position { width: calc(34% + var(--dream-progress) * 2%); } }
+@media (prefers-reduced-motion: reduce) { .dream-journey *, .dream-journey *::before,.dream-journey *::after { animation: none !important; transition: none !important; } }

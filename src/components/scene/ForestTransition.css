@@ -1,0 +1,10 @@
+.forest-transition{overflow:hidden;background:var(--paper)}
+.forest-curtain{position:absolute;height:100%;width:min(42vw,600px);bottom:-5%;overflow:visible;pointer-events:none}
+.forest-curtain--left{left:-30px;transform-origin:left bottom}
+.forest-curtain--right{right:-30px;transform-origin:right bottom}
+.transition-canopy .living-bough--left{left:-130px;width:640px}
+.transition-canopy .living-bough--right{right:-70px;width:680px}
+.phase-transition-content{max-width:70vw}
+.transition-growing-leaf{width:90px;height:90px;margin-bottom:-12px;overflow:visible}
+.transition-growing-twig{width:230px;height:35px;overflow:visible}
+@media(max-width:600px){.forest-curtain{height:68%;width:400px;opacity:.8}.forest-curtain--left{left:-260px}.forest-curtain--right{right:-260px}.phase-transition-content{max-width:90vw;gap:20px}.phase-transition h2{font-size:39px}.phase-transition-content .eyebrow{font-size:8px;letter-spacing:1.1px}}
